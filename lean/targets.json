@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235408-328D-alsing-birrittella-2024-log-negativity-sandwich",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In a fixed product basis of $\\mathbb C^d\\otimes\\mathbb C^d$, take any finite ensemble of normalized vectors $|\\psi_i\\rangle=\\sum_{n,m}(C_i)_{nm}|n,m\\rangle$ whose amplitude matrices satisfy $C_i=C_i^\\dagger\\succeq 0$ and $\\operatorname{Tr}(C_i C_i^\\dagger)=1$. Let $p_i\\ge 0$, $\\sum_i p_i=1$, and $\\rho=\\sum_i p_i|\\psi_i\\rangle\\langle\\psi_i|$.\n\nDefine the exact logarithmic negativity by $LN_e(\\rho)=\\log_2\\|\\rho^\\Gamma\\|_1$, where $\\Gamma$ transposes the second subsystem and $\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$. For pure components and for the mixed state respectively, define\n$$\n\\begin{aligned}\nN_a(C_i)&=\\tfrac12\\sum_{n\\ne m}\\big|(C_i)_{nn}(C_i)_{mm}-(C_i)_{nm}(C_i)_{mn}\\big|,\\\\\nN_a(\\rho)&=\\tfrac12\\sum_{n\\ne m}\\big|\\rho_{nn,mm}-\\rho_{nm,mn}\\big|.\n\\end{aligned}\n$$\nEach sum is over ordered pairs of basis indices. Set $LN_a(|\\psi_i\\rangle)=\\log_2(1+2N_a(C_i))$ and $LN_a(\\rho)=\\log_2(1+2N_a(\\rho))$.\n\nDoes every such ensemble satisfy\n$$\n\\sum_i p_i\\,LN_a(|\\psi_i\\rangle)\\ \\le\\ LN_e(\\rho)\\ \\le\\ LN_a(\\rho),\n$$\nand, whenever every $C_i$ is real (equivalently, $C_i^\\mathsf{T}=C_i$ for these Hermitian matrices), does $LN_e(\\rho)=LN_a(\\rho)$ hold?",
+          "title": "Alsing–Birrittella logarithmic-negativity sandwich for positive Hermitian amplitude ensembles",
+          "value": "The inequalities bracket the exact logarithmic negativity using quantities computed directly from the entries of a state and its specified ensemble. Real amplitudes give the exact value from the mixed-state formula."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb C^d\\otimes\\mathbb C^d$ 的一个固定乘积基中，取任意有限归一化纯态系综，其中 $|\\psi_i\\rangle=\\sum_{n,m}(C_i)_{nm}|n,m\\rangle$，振幅矩阵满足 $C_i=C_i^\\dagger\\succeq 0$ 和 $\\operatorname{Tr}(C_i C_i^\\dagger)=1$。令 $p_i\\ge 0$、$\\sum_i p_i=1$，并设 $\\rho=\\sum_i p_i|\\psi_i\\rangle\\langle\\psi_i|$。\n\n定义精确对数负性 $LN_e(\\rho)=\\log_2\\|\\rho^\\Gamma\\|_1$，其中 $\\Gamma$ 表示对第二个子系统取偏转置，$\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$。对纯态分量与混态分别定义\n$$\n\\begin{aligned}\nN_a(C_i)&=\\tfrac12\\sum_{n\\ne m}\\big|(C_i)_{nn}(C_i)_{mm}-(C_i)_{nm}(C_i)_{mn}\\big|,\\\\\nN_a(\\rho)&=\\tfrac12\\sum_{n\\ne m}\\big|\\rho_{nn,mm}-\\rho_{nm,mn}\\big|.\n\\end{aligned}\n$$\n求和遍及所有互异基指标的有序对。置 $LN_a(|\\psi_i\\rangle)=\\log_2(1+2N_a(C_i))$ 和 $LN_a(\\rho)=\\log_2(1+2N_a(\\rho))$。\n\n是否对每个这样的系综都有\n$$\n\\sum_i p_i\\,LN_a(|\\psi_i\\rangle)\\ \\le\\ LN_e(\\rho)\\ \\le\\ LN_a(\\rho),\n$$\n并且当每个 $C_i$ 都是实矩阵时（对厄米矩阵等价于 $C_i^\\mathsf{T}=C_i$），有 $LN_e(\\rho)=LN_a(\\rho)$？",
+          "title": "Alsing–Birrittella 半正定振幅系综的对数负性夹逼",
+          "value": "这组不等式用混态矩阵元和给定纯态系综的振幅直接夹逼精确对数负性。振幅矩阵均为实矩阵时，混态公式给出精确值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul M. Alsing",
+          "Richard J. Birrittella"
+        ],
+        "locator": "arXiv:2404.13725v1, §IV.B, p. 11, Eq. (22) and the paragraph immediately following it, including upper equality for real amplitudes.",
+        "path": "README.md",
+        "prior_credit": "Alsing and Birrittella reported both inequalities and the real-amplitude upper equality numerically in Eq. (22) and its following paragraph. TrureTuring proves all three conclusions for finite positive semidefinite amplitude ensembles in D5.S3.Quantum.Information.AlsingBirrittellaLogNegativitySandwich.result at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "9f491e2144cf733a68fa0e0b84034fab57eb3338",
+        "sha256": "4b9317305c1aba49cf47d220262d700ef2f329fad571944e48fb5322e3c3f2bc"
+      },
+      "state": "preparing",
+      "target_digest": "f01e5d9e84d15475cbf61e92613afce8e756c68b262f48d4f0ea40b45fe5fb7a"
+    }
+  }
 }
