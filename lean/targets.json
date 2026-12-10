@@ -24,6 +24,30 @@
           "value": "这组不等式用混态矩阵元和给定纯态系综的振幅直接夹逼精确对数负性。振幅矩阵均为实矩阵时，混态公式给出精确值。"
         }
       },
+      "review": {
+        "boundary_cases": "K equal to zero violates the weight sum. With K positive, d equal to zero violates amplitude trace normalization. Dimension one gives empty off-diagonal sums. Zero weights and rank-deficient amplitudes are allowed.",
+        "correspondence": {
+          "conclusion": "The average of the pure logarithms is at most the exact logarithm, which is at most the mixed approximation. If all amplitudes are real, the last two quantities are equal.",
+          "correspondence": "The Target supplies the same matrix entry map and probability-weighted outer product, base-two logarithms, ordered half-sums, trace norm and second-factor partial transpose. Transpose symmetry in the final implication is equivalent to real entries under the Hermitian hypothesis.",
+          "definitions": "Section II, page 2, uses a second-factor partial transpose. Equations (11a)–(11b), (17a)–(17c) and (21) give the ordered determinant half-sum, the ordered density entry half-sum and the weighted pure logarithms.",
+          "hypotheses": "The dimension is finite and common to both systems. The specified ensemble consists of complex positive semidefinite amplitude matrices, each Frobenius-normalized, with real nonnegative weights of total one.",
+          "reviewer": "site-review-CKo1-phmRO3hiRWhPhgB4yDLYcvxNZVKfNb6kGeffJw",
+          "scope": "The source documents the observation on Haar-generated positive Hermitian amplitudes. The frozen question extends it to every finite ensemble in the stated class, including singular or noncommuting amplitudes and zero weights. The general complex-amplitude pure-state question is a separate source coordinate.",
+          "source_statement": "In arXiv:2404.13725v1, §IV.B, page 11, Eq. (22) is the pair of weak inequalities, and the same paragraph states the upper equality for real amplitudes. The Introduction, page 2, repeats the formulas in Eqs. (2)–(3)."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines all physical quantities locally, using finite complex matrices, CFC.sqrt, and Real.logb. The separate solution imports the fixed TrureTuring theorem.",
+        "domains": "Quantify over d and K in the natural numbers, real weight functions on Fin K, and complex matrix functions with both axes Fin d. Use the same basis pair indexing for all density entries.",
+        "evidence": {
+          "audit_sha256": "3fa96d3e34e6570483525f34b092d6c533b9bfbb76a88f72430ce6524f82b616",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e4d14ac694d89563cdde2a0cbe2933fcbf35682c20d207803c03a887ae65117b"
+        },
+        "nonvacuity": "Take d and K equal to one with weight one and amplitude [1]. The weight and trace normalizations hold, the amplitude is real and positive semidefinite, and all three logarithms equal zero.",
+        "preparer": "site-publication-9f491e2144cf733a68fa0e0b84034fab57eb3338",
+        "reviewer": "site-review-CKo1-phmRO3hiRWhPhgB4yDLYcvxNZVKfNb6kGeffJw",
+        "source_sha256": "4b9317305c1aba49cf47d220262d700ef2f329fad571944e48fb5322e3c3f2bc",
+        "target_digest": "f01e5d9e84d15475cbf61e92613afce8e756c68b262f48d4f0ea40b45fe5fb7a"
+      },
       "source": {
         "authors": [
           "Paul M. Alsing",
@@ -35,7 +59,7 @@
         "revision": "9f491e2144cf733a68fa0e0b84034fab57eb3338",
         "sha256": "4b9317305c1aba49cf47d220262d700ef2f329fad571944e48fb5322e3c3f2bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f01e5d9e84d15475cbf61e92613afce8e756c68b262f48d4f0ea40b45fe5fb7a"
     }
   }
