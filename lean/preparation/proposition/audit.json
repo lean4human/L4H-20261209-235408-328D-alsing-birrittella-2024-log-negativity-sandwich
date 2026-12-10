@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K equal to zero gives an empty sum of zero, which violates normalization. Components of zero weight are allowed and still carry normalized amplitudes.",
+      "clause": "finite-ensemble-and-weights",
+      "conclusion": "Both bounds apply to every listed ensemble satisfying these conditions in the chosen basis, with the same weights in the state and in the lower bound.",
+      "definitions": "Both local matrix axes use Fin d. Fin K is a finite indexing of the listed pure components and of the real-valued probability weights.",
+      "dependencies": "This clause uses finite sums from Mathlib and the fixed product basis. No random variables or distribution parameters occur in the Lean quantifiers.",
+      "hypotheses": "Every weight is nonnegative and their sum is one, using the usual probability interpretation of the pure-state decomposition in the paper.",
+      "nonvacuity": "A single component with weight one and the one-by-one amplitude matrix [1] in dimension one gives a valid ensemble.",
+      "quantifiers": "The proposition is universal in both the common local dimension d and the number K of ensemble components, and then in the weights and amplitudes.",
+      "scope_and_credit": "Section IV.B, page 11, describes a finite pure-state decomposition with Haar-generated samples. The frozen question asks for the universal extension on the same positive Hermitian class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With positive ensemble size, dimension zero violates trace normalization. Singular positive semidefinite matrices satisfy the assumption when their Frobenius norm is one.",
+      "clause": "amplitude-positivity-and-normalization",
+      "conclusion": "The Lean hypothesis preserves normalized positive Hermitian amplitudes as the domain for both weak inequalities and the conditional real upper equality.",
+      "definitions": "Matrix.PosSemidef includes Hermitian symmetry and positive semidefiniteness. For complex amplitudes, the trace of C times C-adjoint is the sum of entry moduli squared.",
+      "dependencies": "The target uses Mathlib complex matrices, conjugate transpose, trace and its positive semidefinite predicate to write these assumptions.",
+      "hypotheses": "Equation (22) specifies positive Hermitian amplitudes with a weak inequality. Section II on page 2 gives the trace-one normalization of the associated vector.",
+      "nonvacuity": "For any positive d, a diagonal matrix with a single entry one and all others zero is an admissible normalized component.",
+      "quantifiers": "The positive semidefinite and trace-one conditions both apply to each i in the same finite index type, including components of zero weight.",
+      "scope_and_credit": "The source class is identified by Eq. (22), page 11. Section III.A and Appendix A give analytic results about individual positive Hermitian amplitudes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero weight contributes the zero matrix. A single component of weight one yields its pure-state projector.",
+      "clause": "density-matrix",
+      "conclusion": "The same weighted density matrix is passed to exactLogNegativity and mixedApproxLogNegativity in every conclusion.",
+      "definitions": "Function.uncurry sends a basis pair (n,m) to the entry C_i(n,m). Matrix.vecMulVec with its pointwise star forms the pure-state outer product.",
+      "dependencies": "The only ingredients of the definition are entry access, complex conjugation, the outer product and finite weighted addition in Mathlib.",
+      "hypotheses": "Real nonnegative weights cast to complex scalars and normalized pure components give a Hermitian positive semidefinite ensemble state with trace one.",
+      "nonvacuity": "The admissible one-dimensional ensemble with amplitude [1] produces the one-by-one density matrix [1].",
+      "quantifiers": "For each admissible component index i, row and column of the density matrix range over ordered pairs of local indices in Fin d.",
+      "scope_and_credit": "The decomposition and its vector coefficients are explicit next to Eq. (22) on page 11. Eq. (17a) on page 8 fixes the density entry notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue of the partial transpose contributes zero to the trace norm. The whole norm is at least one on the normalized states.",
+      "clause": "exact-logarithmic-negativity",
+      "conclusion": "Real.logb 2 of this trace norm is the paper’s exact logarithmic negativity, as used in both inequalities and the equality.",
+      "definitions": "At row (a,b) and column (c,e) the partial transpose reads the entry at (a,e),(c,b). The trace norm is the real trace of the positive square root of X-adjoint times X.",
+      "dependencies": "The definitions use Mathlib matrix arithmetic, the continuous functional calculus square root and the base-two real logarithm.",
+      "hypotheses": "Partial transpose preserves Hermitian symmetry and trace one of the density matrix. This makes the trace norm equal to one plus twice the sum of negative eigenvalue magnitudes.",
+      "nonvacuity": "For the one-dimensional ensemble with amplitude one, the partial transpose and its positive square root both have trace one, giving exact logarithmic negativity zero.",
+      "quantifiers": "One exact logarithmic negativity is evaluated at the density matrix of each admissible ensemble in its fixed product basis.",
+      "scope_and_credit": "Section II, page 2, defines the exact logarithm via negative eigenvalues of the second-factor partial transpose. The trace-norm formula is equivalent on trace-one states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices give a zero contribution in Lean. When d equals one there are no unequal pairs. Vanishing minors of singular matrices are allowed.",
+      "clause": "pure-approximation",
+      "conclusion": "The inner logarithm is Real.logb 2 of one plus twice the half-sum, which is the pure quantity averaged in the first inequality.",
+      "definitions": "The summand is the complex modulus of the principal two-by-two determinant, with a negative sign before the off-diagonal product. The half-sum supplies the factor in Eq. (11a).",
+      "dependencies": "Mathlib complex norm gives the scalar modulus, and the two finite sums implement the ordered-index convention in the source.",
+      "hypotheses": "The determinant formula is defined for every complex amplitude matrix. The frozen sandwich uses it only on normalized positive semidefinite components.",
+      "nonvacuity": "For d equal to two and C equal to the diagonal matrix with both entries 1 divided by square root two, the two ordered minors contribute a positive approximation.",
+      "quantifiers": "The formula is evaluated separately for every component. Both basis indices range over Fin d, using ordered pairs with unequal indices.",
+      "scope_and_credit": "Both definitions are from §III, page 4, just above §III.A, Eqs. (11a)–(11b). The arbitrary-complex pure-state lower-bound question has a broader domain than this application.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d equals one the approximation is zero. The norm of every summand is nonnegative, so the logarithm has argument at least one.",
+      "clause": "mixed-approximation",
+      "conclusion": "The rightmost quantity is the base-two logarithm of one plus twice this half-sum, matching the mixed ansatz of Eqs. (17b)–(17c).",
+      "definitions": "The term compares the entry at (n,n),(m,m) with the entry at (n,m),(m,n). Lean takes the norm of their difference before the half-sum.",
+      "dependencies": "The definition uses the Mathlib complex scalar norm on individual entry differences and Real.logb 2 after summation.",
+      "hypotheses": "The formula is evaluated at the same ensemble state used for the exact logarithm and uses the fixed basis to label its entries.",
+      "nonvacuity": "The one-dimensional state [1] already gives a valid evaluation. The d equal to two maximally entangled component has nonzero terms with distinct indices.",
+      "quantifiers": "For each fixed density matrix, the approximation sums over all ordered pairs of distinct indices in the common local basis.",
+      "scope_and_credit": "Section IV, page 8, gives Eqs. (17a)–(17c), and §IV.B uses this approximation on the right of Eq. (22). The symmetrized formula of Eq. (18) is a distinct expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights have no contribution and the weak inequality allows equality. In dimension one all terms are zero.",
+      "clause": "averaged-pure-lower-bound",
+      "conclusion": "The mean of the pure approximate logarithms is at most the exact mixed logarithm. The logarithms are evaluated before taking the mean.",
+      "definitions": "Each summand multiplies the pure-state base-two logarithm from Eq. (11b) by its probability. The right-hand side is the exact logarithm of the ensemble state.",
+      "dependencies": "The target uses the frozen definitions of pureApproxLogNegativity, ensembleState and exactLogNegativity.",
+      "hypotheses": "All amplitudes satisfy the positive semidefinite and normalization conditions and all weights are nonnegative with sum one.",
+      "nonvacuity": "A normalized ensemble of a single component with diagonal amplitude [1] meets all assumptions and gives equality in this bound.",
+      "quantifiers": "For every admissible choice of d, K, weights and amplitude matrices, the sum spans all components of the specified ensemble.",
+      "scope_and_credit": "Equation (21), page 10, sets the average in Eq. (22), page 11. The paper reports the bound numerically and the fixed TrureTuring declaration proves it over the stated finite class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation is weak, admits equality and includes singular amplitudes and components of zero weight.",
+      "clause": "mixed-upper-bound",
+      "conclusion": "The exact logarithmic negativity is less than or equal to the mixed approximate logarithmic negativity in the second part of the conjunction.",
+      "definitions": "The left side is the exact logarithmic negativity of the ensemble state, while the right side is its mixed-state entry approximation from Eq. (17c).",
+      "dependencies": "The two sides use the frozen exactLogNegativity and mixedApproxLogNegativity on an identical ensembleState argument.",
+      "hypotheses": "The positive semidefinite amplitude, weight and trace-normalization hypotheses are the same as for the lower inequality.",
+      "nonvacuity": "The one-dimensional amplitude [1] gives an admissible ensemble for which both quantities are zero.",
+      "quantifiers": "The upper inequality is universal in all admissible finite normalized ensembles, including those with complex Hermitian amplitudes.",
+      "scope_and_credit": "The second weak inequality in Eq. (22), page 11, is reported from numerical experiments. The cited Lean result proves the extension to all finite ensembles of this class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real singular positive semidefinite amplitudes are permitted, and the guard includes any real component of zero weight along with all others.",
+      "clause": "real-amplitude-upper-equality",
+      "conclusion": "The exact and mixed approximate logarithmic negativities agree under this extra condition. The clause supplies the upper equality as a sufficient-condition implication.",
+      "definitions": "For a complex Hermitian matrix, transpose symmetry makes each entry equal to its complex conjugate, which is equivalent to real entries.",
+      "dependencies": "The frozen clause uses Mathlib matrix transpose in addition to Hermitian symmetry from PosSemidef and the same two logarithms as the upper inequality.",
+      "hypotheses": "The previous nonnegative normalized weights and positive semidefinite normalized amplitudes remain hypotheses. The guarded branch further requires transpose symmetry for each one.",
+      "nonvacuity": "Taking one component of weight one with real amplitude [1] satisfies the guard and both sides evaluate to zero.",
+      "quantifiers": "The additional hypothesis quantifies over every component of the fixed ensemble and occurs only in the implication for the equality.",
+      "scope_and_credit": "The paragraph after Eq. (22), page 11, gives saturation for real amplitudes. The fixed TrureTuring result proves the implication for all finite ensembles in the frozen domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e4d14ac694d89563cdde2a0cbe2933fcbf35682c20d207803c03a887ae65117b",
+  "repository": "lean4human/L4H-20261209-235408-328D-alsing-birrittella-2024-log-negativity-sandwich",
+  "reviewer_operation": "site-review-CKo1-phmRO3hiRWhPhgB4yDLYcvxNZVKfNb6kGeffJw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target include the finite equal-dimensional ensemble, weight and component normalization, the exact second-factor logarithmic negativity, the two approximations and their distinct roles, both weak inequalities from Eq. (22), and the sufficient condition for upper equality stated immediately afterward. Equations (2)–(3), (11a)–(11b), (17a)–(17c), (21) and §II identify the definitions and the lower-bound average. The Haar sampling belongs to the numerical evidence. The explicitly stated frozen question extends the observation to all admissible finite ensembles, which is the scope of the fixed TrureTuring claim. The paper also gives analytic pure-state special cases in §III.A and §III.C.",
+  "source_digest": "4b9317305c1aba49cf47d220262d700ef2f329fad571944e48fb5322e3c3f2bc",
+  "target_id": "proposition"
+}
