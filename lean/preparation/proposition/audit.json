@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K = 0 violates weight normalization. When K is positive, d = 0 violates component normalization. Singular C and zero p are both allowed.",
+      "clause": "ensemble-domain",
+      "conclusion": "These data justify the normalized density matrix on which the two comparisons and the equality implication are asserted.",
+      "definitions": "PosSemidef includes Hermitian symmetry. The complex trace of the matrix times its adjoint equals the squared norm of its flattened coefficient vector.",
+      "dependencies": "The conjunction of PosSemidef and trace normalization uses Mathlib matrix definitions, with finite sums for the indexed probabilities.",
+      "hypotheses": "Every weight is nonnegative, the whole sum equals one, and every component is positive semidefinite with trace normalization, including zero-weight components.",
+      "nonvacuity": "The single-component unit weight and identity amplitude in dimension one witness every hypothesis, and a rank-one projector works in dimension two.",
+      "quantifiers": "The source fixes a product basis. The frozen target ranges over all finite common dimensions d, sizes K, weight functions, and amplitude families.",
+      "scope_and_credit": "Sections I and II and the text following Eq. (22) give the state data. Universality is the extension of Alsing and Birrittella’s numerical scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer product for a zero-weight component contributes zero. If there is one component, its weight is one and the mixture is its projector.",
+      "clause": "ensemble-state",
+      "conclusion": "The result is the same ensemble density matrix used in both comparisons and in the equality conclusion.",
+      "definitions": "Function.uncurry makes the coefficient at the pair (n,m) equal to the matrix entry C_i(n,m). The star on the second vector is the conjugate bra.",
+      "dependencies": "Matrix.vecMulVec, componentwise star, and real-to-complex scalar coercion implement the weighted ket-bra formula.",
+      "hypotheses": "Nonnegative normalized weights and normalized component vectors give a trace-one positive semidefinite state.",
+      "nonvacuity": "For a normalized rank-one diagonal amplitude and unit weight, the formula gives the projector onto the corresponding product basis vector.",
+      "quantifiers": "The density matrix is formed for the given finite list of states and real weights, for any values satisfying the previous hypotheses.",
+      "scope_and_credit": "The decomposition in §IV.B and the product-basis entry expansion in Eq. (17a) support the construction. The stated ensemble supplies the lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a one-dimensional second factor the map fixes every entry. Ordinary product-basis diagonal entries stay fixed in any dimension.",
+      "clause": "partial-transpose",
+      "conclusion": "The operator fed into the trace norm is exactly the partial transpose on subsystem b in the paper.",
+      "definitions": "For row x and column y, the first-factor indices are x.1 and y.1. Exchanging x.2 and y.2 transposes the second factor.",
+      "dependencies": "The Lean target uses pair projections and matrix indexing for the swap. The trace-norm step consumes the matrix this produces.",
+      "hypotheses": "The swap of indices requires a fixed product basis. Hermiticity and trace one follow for the ensemble density matrix by its construction.",
+      "nonvacuity": "A single product-basis projector is a valid input and stays unchanged under this second-factor operation.",
+      "quantifiers": "The definition applies to any matrix indexed by a product basis on both axes, and the target specializes to two equal finite sizes.",
+      "scope_and_credit": "Section II specifies subsystem b, with the index change illustrated by Eq. (4b). The definition applies to each individual ensemble state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A state whose partial transpose is positive has norm one and exact logarithmic negativity zero, including the one-dimensional example.",
+      "clause": "exact-log-negativity",
+      "conclusion": "Real.logb 2 of the trace norm is the exact logarithmic negativity occurring in the middle and in the real-case equality.",
+      "definitions": "The norm uses the real trace of the positive square root of X†X. A Hermitian trace-one partial transpose has norm one plus twice its negativity.",
+      "dependencies": "CFC.sqrt supplies the positive square root and RCLike.re reads the real trace. The local Classical scope supplies the finite index instance.",
+      "hypotheses": "Trace one and Hermiticity ensure the norm of the partial transpose is at least one, so the base-two logarithm has a positive argument.",
+      "nonvacuity": "The unit product-basis projector has norm one after partial transpose and gives a finite defined logarithmic value.",
+      "quantifiers": "The exact quantity is evaluated for each ensemble state. The trace-norm definition itself is generic over finite matrices.",
+      "scope_and_credit": "Sections I and II give log base two of one plus twice the absolute negative-eigenvalue sum. The trace-one identity gives the frozen norm form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal pairs are zero in Lean. In dimension one the off-diagonal sum is empty and the pure approximate logarithm is zero.",
+      "clause": "pure-approximation",
+      "conclusion": "The pure-state approximation supplies one logarithm per component for the lower bound, as prescribed by Eq. (11b).",
+      "definitions": "The modulus of the principal two-by-two determinant has a minus sign between C_nn C_mm and C_nm C_mn. The base-two logarithm is taken after forming one plus twice the half-sum.",
+      "dependencies": "Complex modulus, finite double summation, and Real.logb 2 implement Eqs. (11a) and (11b) without access to an eigensolver.",
+      "hypotheses": "While the formula accepts any complex amplitude matrix, the sandwich only applies to the normalized positive semidefinite component family.",
+      "nonvacuity": "A normalized two-dimensional diagonal amplitude supports a nonzero principal minor when both diagonal entries are positive.",
+      "quantifiers": "The formula is evaluated on every pure component and sums over every ordered pair of unequal basis indices of that component.",
+      "scope_and_credit": "Eqs. (11a) and (11b) are the paper’s pure-state definitions. The general complex pure-state bound discussed elsewhere would extend the domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d is one the sum is empty and the mixed approximate logarithm is zero. The diagonal branch of the Lean sum implements the excluded pairs.",
+      "clause": "mixed-approximation",
+      "conclusion": "The mixed approximation is the rightmost term of the sandwich and the value compared by the final equality.",
+      "definitions": "The modulus is applied to the difference between entries at ((n,n),(m,m)) and ((n,m),(m,n)). The half-sum is transformed by log base two of one plus twice the value.",
+      "dependencies": "The mixed approximation uses the weighted density matrix, scalar modulus and finite sums, followed by the real log base two.",
+      "hypotheses": "The entry formula is defined for a matrix in the product basis. Its use as an upper bound requires the normalized positive semidefinite amplitude ensemble.",
+      "nonvacuity": "The normalized real diagonal two-dimensional amplitude gives an admissible mixed-function input via its single-component density matrix.",
+      "quantifiers": "The ordered off-diagonal basis pairs are taken in the fixed product basis of the whole density matrix, for every admitted ensemble.",
+      "scope_and_credit": "Eqs. (17a)–(17c) fix these indices and their order. The separately symmetrized Eq. (18) lies outside this source clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero weight drops its pure logarithm from the sum. The weak inequality covers equality, including the d = K = 1 witness.",
+      "clause": "weighted-lower-bound",
+      "conclusion": "The paper’s Eq. (22) places this average below the exact mixed-state quantity using a weak inequality.",
+      "definitions": "Eq. (21) is exactly the weighted average of pure approximate logarithms, with one log computed before multiplying by its weight.",
+      "dependencies": "The statement uses the pure approximation, finite weighted summation, and the exact logarithmic negativity of the same ensemble state.",
+      "hypotheses": "All global weight and amplitude assumptions apply to this conjunct. Complex Hermitian amplitudes are permitted.",
+      "nonvacuity": "The single unit product vector gives a zero weighted average and exact quantity. The admissible set includes larger ensembles as well.",
+      "quantifiers": "The first conjunct holds for each chosen finite dimension and every specified normalized positive-semidefinite amplitude ensemble and its weights.",
+      "scope_and_credit": "Eq. (21) defines the left side and Eq. (22) reports the ordering for sampled amplitudes. The fixed claim formalizes the wider finite hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison covers real cases where the two sides are equal and ensembles with zero weights or singular amplitudes.",
+      "clause": "mixed-upper-bound",
+      "conclusion": "Lean uses a second weak inequality, with the exact quantity below the mixed approximation as in Eq. (22).",
+      "definitions": "The left side is the exact trace-norm logarithm and the right side uses the modulus of the mixed entry differences from Eq. (17b).",
+      "dependencies": "The comparison uses the exact and mixed approximation functions applied to the same ensembleState p C expression.",
+      "hypotheses": "Positive semidefinite normalized complex amplitudes and nonnegative normalized weights suffice for the stated upper bound.",
+      "nonvacuity": "The one-dimensional normalized state gives both sides zero, providing an admissible case of the comparison.",
+      "quantifiers": "The second comparison is asserted for the full admitted finite family, with the two quantities evaluated on the same density matrix.",
+      "scope_and_credit": "Alsing and Birrittella report this ordering numerically in Eq. (22). The fixed TrureTuring result gives the full stated class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard is satisfied by every normalized real singular amplitude. The formal implication also covers the one-dimensional real example.",
+      "clause": "real-upper-equality",
+      "conclusion": "The real-entry condition implies equality of the exact and mixed approximate values. It leaves the weighted lower inequality as stated.",
+      "definitions": "Hermiticity gives C_mn equal to the conjugate of C_nm. Transpose symmetry then expresses that each complex entry equals its conjugate.",
+      "dependencies": "Mathlib transpose and the Hermitian property encoded in PosSemidef account for the real-entry condition. The equality reuses the upper comparison’s functions.",
+      "hypotheses": "This sufficient condition is added after the weight, normalization and positive semidefinite conditions. Every component is included, even at zero weight.",
+      "nonvacuity": "The single real identity amplitude in dimension one, or a real rank-one projector in dimension two, satisfies the antecedent.",
+      "quantifiers": "Transpose symmetry is required for each amplitude matrix in the given ensemble, with the quantifier inside the antecedent.",
+      "scope_and_credit": "The sentence after Eq. (22) states this sufficient condition using C_i = C_iᵀ. The finite-ensemble equality in the fixed upstream theorem matches it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f441d01bb6d7add448f839077ef9a7b00dd97f13c6fb6551cf6c57a58c391c39",
+  "repository": "lean4human/L4H-20261209-235408-328D-alsing-birrittella-2024-log-negativity-sandwich",
+  "reviewer_operation": "site-review-4BfCK9AYDM9CTBODShWCEwU41JPhIXX7mAhGFNPMzYA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements have the same mathematical content. The audit includes the common finite dimension, component and weight normalization, positive semidefiniteness, the weighted density matrix, the second-factor partial transpose and exact logarithm, both approximation formulas, the weighted lower and mixed upper bounds, and the sufficient real-entry condition for the upper equality. These exhaust Eq. (22) and its following equality clause for the explicitly registered finite-ensemble generalization. The source’s numerical sampling, the broader arbitrary complex-amplitude questions, and the symmetrized Eq. (18) describe separate scopes.",
+  "source_digest": "1f34b37b55342deac27f612813e2386193d49c7b6695fc6066dc329df54f60a1",
+  "target_id": "proposition"
+}
