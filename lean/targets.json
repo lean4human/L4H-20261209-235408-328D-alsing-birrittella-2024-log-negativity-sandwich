@@ -32,11 +32,11 @@
         "locator": "arXiv:2404.13725v1, §IV.B, p. 11, Eq. (22) and the paragraph immediately following it, including upper equality for real amplitudes.",
         "path": "README.md",
         "prior_credit": "Alsing and Birrittella reported both inequalities and the real-amplitude upper equality numerically in Eq. (22) and its following paragraph. TrureTuring proves all three conclusions for finite positive semidefinite amplitude ensembles in D5.S3.Quantum.Information.AlsingBirrittellaLogNegativitySandwich.result at b253d330cf4d798996da941c53ba792e34f46e40.",
-        "revision": "9f491e2144cf733a68fa0e0b84034fab57eb3338",
-        "sha256": "4b9317305c1aba49cf47d220262d700ef2f329fad571944e48fb5322e3c3f2bc"
+        "revision": "5798bdabfe62a41fc8198cb29bee501cea0e3635",
+        "sha256": "1f34b37b55342deac27f612813e2386193d49c7b6695fc6066dc329df54f60a1"
       },
       "state": "preparing",
-      "target_digest": "f01e5d9e84d15475cbf61e92613afce8e756c68b262f48d4f0ea40b45fe5fb7a"
+      "target_digest": "89a35947ebec022d30383fdc361505b563955b7366f0591bf33e291277f41b12"
     }
   }
 }
