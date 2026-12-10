@@ -24,6 +24,30 @@
           "value": "这组不等式用混态矩阵元和给定纯态系综的振幅直接夹逼精确对数负性。振幅矩阵均为实矩阵时，混态公式给出精确值。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty ensemble has total weight zero. With at least one component, d = 0 gives trace zero in the normalization condition. Zero weights and singular matrices are allowed, and d = 1 gives empty pair sums.",
+        "correspondence": {
+          "conclusion": "The weighted average of the pure-state approximate logarithms is at most the exact logarithmic negativity, which is at most the mixed-state approximate logarithmic negativity. Every component being real suffices for equality in the second comparison.",
+          "correspondence": "Fin d indexes the same basis size in both factors, Fin K indexes the given ensemble, PosSemidef includes Hermiticity, and Matrix.vecMulVec applies conjugation to the bra. Real.logb 2, the two ordered off-diagonal half-sums, and the last implication give each formula and direction.",
+          "definitions": "The fixed product-basis outer product is Eq. (17a) with the decomposition in §IV.B. The trace-one partial-transpose formula is equivalent to the negativity definition in §§I–II. The other definitions are Eqs. (11a)–(11b), (17b)–(17c), and (21).",
+          "hypotheses": "For any common finite dimension and finite ensemble size, the weights are real, nonnegative, and sum to one. Every complex amplitude matrix is positive semidefinite and has Tr(C C†) equal to one. Transpose symmetry is an additional hypothesis for the equality.",
+          "reviewer": "site-review-4BfCK9AYDM9CTBODShWCEwU41JPhIXX7mAhGFNPMzYA",
+          "scope": "The universal statement covers the positive Hermitian samples described in the source and also singular amplitudes, zero weights, and noncommuting components. Arbitrary non-Hermitian amplitudes, alternate mixed-state witnesses and equality classifications are separate questions.",
+          "source_statement": "The frozen manuscript states the universal finite-ensemble version of the two comparisons in Eq. (22) and of the conditional equality in the paragraph that follows in arXiv:2404.13725v1, §IV.B, p. 11."
+        },
+        "dependencies": "The target uses Mathlib matrix operations, the real base-two logarithm and the continuous functional calculus square root. Its trace norm uses a local Classical scope. The fixed TrureTuring claim matches the manuscript and is cited only for the proof.",
+        "domains": "Both local factors are complex and of the same finite dimension. Weights and logarithms are real. Matrix entries and component vectors use the fixed product basis.",
+        "evidence": {
+          "audit_sha256": "84abceb48c8c20bf91d235cf133faf919094979fbf16f4f4572264af526e36e9",
+          "owner_pull_request": 2,
+          "proposal_sha256": "f441d01bb6d7add448f839077ef9a7b00dd97f13c6fb6551cf6c57a58c391c39"
+        },
+        "nonvacuity": "Take d = K = 1 with p(0) = 1 and C(0) equal to the 1 by 1 identity. The hypotheses and the real-amplitude equality guard are satisfied. Another permitted example uses a single real rank-one projector in dimension two.",
+        "preparer": "site-publication-5798bdabfe62a41fc8198cb29bee501cea0e3635",
+        "reviewer": "site-review-4BfCK9AYDM9CTBODShWCEwU41JPhIXX7mAhGFNPMzYA",
+        "source_sha256": "1f34b37b55342deac27f612813e2386193d49c7b6695fc6066dc329df54f60a1",
+        "target_digest": "89a35947ebec022d30383fdc361505b563955b7366f0591bf33e291277f41b12"
+      },
       "source": {
         "authors": [
           "Paul M. Alsing",
@@ -35,7 +59,7 @@
         "revision": "5798bdabfe62a41fc8198cb29bee501cea0e3635",
         "sha256": "1f34b37b55342deac27f612813e2386193d49c7b6695fc6066dc329df54f60a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89a35947ebec022d30383fdc361505b563955b7366f0591bf33e291277f41b12"
     }
   }
