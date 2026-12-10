@@ -10,6 +10,7 @@ def AlsingBirrittellaSandwichTarget.partialTranspose {A B : Type*}
 /-- The trace norm is the real trace of the positive square root of Aᴴ * A. -/
 noncomputable def AlsingBirrittellaSandwichTarget.traceNorm {m n R : Type*}
     [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=
+  open Classical in
   RCLike.re (CFC.sqrt (Aᴴ * A)).trace
 
 /-- Density matrix of the specified pure-state ensemble. -/
