@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "take any finite ensemble of normalized vectors $|\\psi_i\\rangle=\\sum_{n,m}(C_i)_{nm}|n,m\\rangle$ whose amplitude matrices satisfy $C_i=C_i^\\dagger\\succeq 0$ and $\\operatorname{Tr}(C_i C_i^\\dagger)=1$. Let $p_i\\ge 0$, $\\sum_i p_i=1$",
+      "id": "ensemble-domain",
+      "lean_fragment": "∀ (d K : ℕ) (p : Fin K → ℝ) (C : Fin K → Matrix (Fin d) (Fin d) ℂ),\n    (∀ i, 0 ≤ p i) → ∑ i, p i = 1 →\n    (∀ i, (C i).PosSemidef ∧ (C i * (C i)ᴴ).trace = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $\\rho=\\sum_i p_i|\\psi_i\\rangle\\langle\\psi_i|$.",
+      "id": "ensemble-state",
+      "lean_fragment": "∑ i, (p i : ℂ) • Matrix.vecMulVec (Function.uncurry (C i)) (star (Function.uncurry (C i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\Gamma$ transposes the second subsystem and $\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$",
+      "id": "partial-transpose",
+      "lean_fragment": "fun x y => ρ (x.1, y.2) (y.1, x.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the exact logarithmic negativity by $LN_e(\\rho)=\\log_2\\|\\rho^\\Gamma\\|_1$, where $\\Gamma$ transposes the second subsystem and $\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$.",
+      "id": "exact-log-negativity",
+      "lean_fragment": "noncomputable def AlsingBirrittellaSandwichTarget.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- Density matrix of the specified pure-state ensemble. -/\nnoncomputable def AlsingBirrittellaSandwichTarget.ensembleState {d K : ℕ}\n    (p : Fin K → ℝ) (C : Fin K → Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  ∑ i, (p i : ℂ) • Matrix.vecMulVec (Function.uncurry (C i)) (star (Function.uncurry (C i)))\n\nnoncomputable def AlsingBirrittellaSandwichTarget.exactLogNegativity {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  Real.logb 2 (AlsingBirrittellaSandwichTarget.traceNorm\n    (AlsingBirrittellaSandwichTarget.partialTranspose ρ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N_a(C_i)&=\\tfrac12\\sum_{n\\ne m}\\big|(C_i)_{nn}(C_i)_{mm}-(C_i)_{nm}(C_i)_{mn}\\big|,\\\\\nN_a(\\rho)&=\\tfrac12\\sum_{n\\ne m}\\big|\\rho_{nn,mm}-\\rho_{nm,mn}\\big|.\n\\end{aligned}\n$$\nEach sum is over ordered pairs of basis indices. Set $LN_a(|\\psi_i\\rangle)=\\log_2(1+2N_a(C_i))$ and $LN_a(\\rho)=\\log_2(1+2N_a(\\rho))$.",
+      "id": "pure-approximation",
+      "lean_fragment": "noncomputable def AlsingBirrittellaSandwichTarget.pureApproxNegativity {d : ℕ}\n    (C : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (1 / 2) * ∑ n, ∑ m, if m = n then 0 else ‖C n n * C m m - C n m * C m n‖\n\nnoncomputable def AlsingBirrittellaSandwichTarget.pureApproxLogNegativity {d : ℕ}\n    (C : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  Real.logb 2 (1 + 2 * AlsingBirrittellaSandwichTarget.pureApproxNegativity C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N_a(\\rho)&=\\tfrac12\\sum_{n\\ne m}\\big|\\rho_{nn,mm}-\\rho_{nm,mn}\\big|.\n\\end{aligned}\n$$\nEach sum is over ordered pairs of basis indices. Set $LN_a(|\\psi_i\\rangle)=\\log_2(1+2N_a(C_i))$ and $LN_a(\\rho)=\\log_2(1+2N_a(\\rho))$.",
+      "id": "mixed-approximation",
+      "lean_fragment": "noncomputable def AlsingBirrittellaSandwichTarget.mixedApproxNegativity {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  (1 / 2) * ∑ n, ∑ m, if m = n then 0 else ‖ρ (n, n) (m, m) - ρ (n, m) (m, n)‖\n\nnoncomputable def AlsingBirrittellaSandwichTarget.mixedApproxLogNegativity {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  Real.logb 2 (1 + 2 * AlsingBirrittellaSandwichTarget.mixedApproxNegativity ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_i p_i\\,LN_a(|\\psi_i\\rangle)\\ \\le\\ LN_e(\\rho)",
+      "id": "weighted-lower-bound",
+      "lean_fragment": "∑ i, p i * AlsingBirrittellaSandwichTarget.pureApproxLogNegativity (C i) ≤\n          AlsingBirrittellaSandwichTarget.exactLogNegativity\n            (AlsingBirrittellaSandwichTarget.ensembleState p C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_i p_i\\,LN_a(|\\psi_i\\rangle)\\ \\le\\ LN_e(\\rho)\\ \\le\\ LN_a(\\rho),",
+      "id": "mixed-upper-bound",
+      "lean_fragment": "AlsingBirrittellaSandwichTarget.exactLogNegativity\n            (AlsingBirrittellaSandwichTarget.ensembleState p C) ≤\n          AlsingBirrittellaSandwichTarget.mixedApproxLogNegativity\n            (AlsingBirrittellaSandwichTarget.ensembleState p C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and, whenever every $C_i$ is real (equivalently, $C_i^\\mathsf{T}=C_i$ for these Hermitian matrices), does $LN_e(\\rho)=LN_a(\\rho)$ hold?",
+      "id": "real-upper-equality",
+      "lean_fragment": "((∀ i, (C i)ᵀ = C i) →\n        AlsingBirrittellaSandwichTarget.exactLogNegativity\n            (AlsingBirrittellaSandwichTarget.ensembleState p C) =\n          AlsingBirrittellaSandwichTarget.mixedApproxLogNegativity\n            (AlsingBirrittellaSandwichTarget.ensembleState p C))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5798bdabfe62a41fc8198cb29bee501cea0e3635",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for both weak bounds for each finite ensemble of normalized positive semidefinite amplitude matrices, and for the upper bound to be attained when all amplitudes are real. It makes the ensemble dependence of the lower bound explicit.",
+      "credit": "Paul M. Alsing and Richard J. Birrittella give the sampled observation and the sufficient real-amplitude equality condition in arXiv:2404.13725v1, §IV.B, Eq. (22) and the following text. The fixed TrureTuring result at b253d330cf4d798996da941c53ba792e34f46e40 proves the finite-ensemble proposition.",
+      "motivation": "These formulas estimate logarithmic negativity from pure-state amplitudes and mixed-state entries in a fixed product basis. The bounds test how much those entrywise computations tell us about the exact partial-transpose quantity.",
+      "statement": "In a fixed product basis of $\\mathbb C^d\\otimes\\mathbb C^d$, take any finite ensemble of normalized vectors $|\\psi_i\\rangle=\\sum_{n,m}(C_i)_{nm}|n,m\\rangle$ whose amplitude matrices satisfy $C_i=C_i^\\dagger\\succeq 0$ and $\\operatorname{Tr}(C_i C_i^\\dagger)=1$. Let $p_i\\ge 0$, $\\sum_i p_i=1$, and $\\rho=\\sum_i p_i|\\psi_i\\rangle\\langle\\psi_i|$.\n\nDefine the exact logarithmic negativity by $LN_e(\\rho)=\\log_2\\|\\rho^\\Gamma\\|_1$, where $\\Gamma$ transposes the second subsystem and $\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$. For pure components and for the mixed state respectively, define\n$$\n\\begin{aligned}\nN_a(C_i)&=\\tfrac12\\sum_{n\\ne m}\\big|(C_i)_{nn}(C_i)_{mm}-(C_i)_{nm}(C_i)_{mn}\\big|,\\\\\nN_a(\\rho)&=\\tfrac12\\sum_{n\\ne m}\\big|\\rho_{nn,mm}-\\rho_{nm,mn}\\big|.\n\\end{aligned}\n$$\nEach sum is over ordered pairs of basis indices. Set $LN_a(|\\psi_i\\rangle)=\\log_2(1+2N_a(C_i))$ and $LN_a(\\rho)=\\log_2(1+2N_a(\\rho))$.\n\nDoes every such ensemble satisfy\n$$\n\\sum_i p_i\\,LN_a(|\\psi_i\\rangle)\\ \\le\\ LN_e(\\rho)\\ \\le\\ LN_a(\\rho),\n$$\nand, whenever every $C_i$ is real (equivalently, $C_i^\\mathsf{T}=C_i$ for these Hermitian matrices), does $LN_e(\\rho)=LN_a(\\rho)$ hold?",
+      "title": "Alsing–Birrittella logarithmic-negativity sandwich for positive Hermitian amplitude ensembles"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个有限归一化半正定振幅系综要求两条弱不等式，并在每个分量的振幅矩阵为实矩阵时要求上界取等。下界依赖指定系综。",
+      "credit": "Paul M. Alsing 与 Richard J. Birrittella 在 arXiv:2404.13725v1 第 IV.B 节式 (22) 及紧随段落报告抽样观察与上界取等条件。TrureTuring 在固定提交 b253d330cf4d798996da941c53ba792e34f46e40 给出有限系综命题的形式化证明。",
+      "motivation": "用固定乘积基中的纯态振幅和混态矩阵元直接计算近似量，可以刻画不显式对角化偏转置时能得到怎样的对数负性界。",
+      "statement": "在 $\\mathbb C^d\\otimes\\mathbb C^d$ 的一个固定乘积基中，取任意有限归一化纯态系综，其中 $|\\psi_i\\rangle=\\sum_{n,m}(C_i)_{nm}|n,m\\rangle$，振幅矩阵满足 $C_i=C_i^\\dagger\\succeq 0$ 和 $\\operatorname{Tr}(C_i C_i^\\dagger)=1$。令 $p_i\\ge 0$、$\\sum_i p_i=1$，并设 $\\rho=\\sum_i p_i|\\psi_i\\rangle\\langle\\psi_i|$。\n\n定义精确对数负性 $LN_e(\\rho)=\\log_2\\|\\rho^\\Gamma\\|_1$，其中 $\\Gamma$ 表示对第二个子系统取偏转置，$\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$。对纯态分量与混态分别定义\n$$\n\\begin{aligned}\nN_a(C_i)&=\\tfrac12\\sum_{n\\ne m}\\big|(C_i)_{nn}(C_i)_{mm}-(C_i)_{nm}(C_i)_{mn}\\big|,\\\\\nN_a(\\rho)&=\\tfrac12\\sum_{n\\ne m}\\big|\\rho_{nn,mm}-\\rho_{nm,mn}\\big|.\n\\end{aligned}\n$$\n求和遍及所有互异基指标的有序对。置 $LN_a(|\\psi_i\\rangle)=\\log_2(1+2N_a(C_i))$ 和 $LN_a(\\rho)=\\log_2(1+2N_a(\\rho))$。\n\n是否对每个这样的系综都有\n$$\n\\sum_i p_i\\,LN_a(|\\psi_i\\rangle)\\ \\le\\ LN_e(\\rho)\\ \\le\\ LN_a(\\rho),\n$$\n并且当每个 $C_i$ 都是实矩阵时（对厄米矩阵等价于 $C_i^\\mathsf{T}=C_i$），有 $LN_e(\\rho)=LN_a(\\rho)$？",
+      "title": "Alsing–Birrittella 半正定振幅系综的对数负性夹逼"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235408-328D-alsing-birrittella-2024-log-negativity-sandwich",
+  "review_scope": {
+    "boundary_cases": "An empty ensemble has total weight zero. With at least one component, d = 0 gives trace zero in the normalization condition. Zero weights and singular matrices are allowed, and d = 1 gives empty pair sums.",
+    "correspondence": {
+      "conclusion": "The weighted average of the pure-state approximate logarithms is at most the exact logarithmic negativity, which is at most the mixed-state approximate logarithmic negativity. Every component being real suffices for equality in the second comparison.",
+      "correspondence": "Fin d indexes the same basis size in both factors, Fin K indexes the given ensemble, PosSemidef includes Hermiticity, and Matrix.vecMulVec applies conjugation to the bra. Real.logb 2, the two ordered off-diagonal half-sums, and the last implication give each formula and direction.",
+      "definitions": "The fixed product-basis outer product is Eq. (17a) with the decomposition in §IV.B. The trace-one partial-transpose formula is equivalent to the negativity definition in §§I–II. The other definitions are Eqs. (11a)–(11b), (17b)–(17c), and (21).",
+      "hypotheses": "For any common finite dimension and finite ensemble size, the weights are real, nonnegative, and sum to one. Every complex amplitude matrix is positive semidefinite and has Tr(C C†) equal to one. Transpose symmetry is an additional hypothesis for the equality.",
+      "reviewer": "site-review-4BfCK9AYDM9CTBODShWCEwU41JPhIXX7mAhGFNPMzYA",
+      "scope": "The universal statement covers the positive Hermitian samples described in the source and also singular amplitudes, zero weights, and noncommuting components. Arbitrary non-Hermitian amplitudes, alternate mixed-state witnesses and equality classifications are separate questions.",
+      "source_statement": "The frozen manuscript states the universal finite-ensemble version of the two comparisons in Eq. (22) and of the conditional equality in the paragraph that follows in arXiv:2404.13725v1, §IV.B, p. 11."
+    },
+    "dependencies": "The target uses Mathlib matrix operations, the real base-two logarithm and the continuous functional calculus square root. Its trace norm uses a local Classical scope. The fixed TrureTuring claim matches the manuscript and is cited only for the proof.",
+    "domains": "Both local factors are complex and of the same finite dimension. Weights and logarithms are real. Matrix entries and component vectors use the fixed product basis.",
+    "nonvacuity": "Take d = K = 1 with p(0) = 1 and C(0) equal to the 1 by 1 identity. The hypotheses and the real-amplitude equality guard are satisfied. Another permitted example uses a single real rank-one projector in dimension two.",
+    "preparer": "site-publication-5798bdabfe62a41fc8198cb29bee501cea0e3635",
+    "reviewer": "site-review-4BfCK9AYDM9CTBODShWCEwU41JPhIXX7mAhGFNPMzYA",
+    "source_sha256": "1f34b37b55342deac27f612813e2386193d49c7b6695fc6066dc329df54f60a1",
+    "target_digest": "89a35947ebec022d30383fdc361505b563955b7366f0591bf33e291277f41b12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul M. Alsing",
+      "Richard J. Birrittella"
+    ],
+    "locator": "arXiv:2404.13725v1, §IV.B, p. 11, Eq. (22) and the paragraph immediately following it, including upper equality for real amplitudes.",
+    "path": "README.md",
+    "prior_credit": "Alsing and Birrittella reported both inequalities and the real-amplitude upper equality numerically in Eq. (22) and its following paragraph. TrureTuring proves all three conclusions for finite positive semidefinite amplitude ensembles in D5.S3.Quantum.Information.AlsingBirrittellaLogNegativitySandwich.result at b253d330cf4d798996da941c53ba792e34f46e40.",
+    "revision": "5798bdabfe62a41fc8198cb29bee501cea0e3635",
+    "sha256": "1f34b37b55342deac27f612813e2386193d49c7b6695fc6066dc329df54f60a1"
+  },
+  "source_digest": "1f34b37b55342deac27f612813e2386193d49c7b6695fc6066dc329df54f60a1",
+  "sources": {
+    "README.md": {
+      "sha256": "1f34b37b55342deac27f612813e2386193d49c7b6695fc6066dc329df54f60a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix\n\n/-- Partial transpose on the second factor of the fixed product basis. -/\ndef AlsingBirrittellaSandwichTarget.partialTranspose {A B : Type*}\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix (A × B) (A × B) ℂ :=\n  fun x y => ρ (x.1, y.2) (y.1, x.2)\n\n/-- The trace norm is the real trace of the positive square root of Aᴴ * A. -/\nnoncomputable def AlsingBirrittellaSandwichTarget.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- Density matrix of the specified pure-state ensemble. -/\nnoncomputable def AlsingBirrittellaSandwichTarget.ensembleState {d K : ℕ}\n    (p : Fin K → ℝ) (C : Fin K → Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  ∑ i, (p i : ℂ) • Matrix.vecMulVec (Function.uncurry (C i)) (star (Function.uncurry (C i)))\n\nnoncomputable def AlsingBirrittellaSandwichTarget.exactLogNegativity {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  Real.logb 2 (AlsingBirrittellaSandwichTarget.traceNorm\n    (AlsingBirrittellaSandwichTarget.partialTranspose ρ))\n\n/-- Equations (11a) and (11b) for a pure amplitude matrix. -/\nnoncomputable def AlsingBirrittellaSandwichTarget.pureApproxNegativity {d : ℕ}\n    (C : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (1 / 2) * ∑ n, ∑ m, if m = n then 0 else ‖C n n * C m m - C n m * C m n‖\n\nnoncomputable def AlsingBirrittellaSandwichTarget.pureApproxLogNegativity {d : ℕ}\n    (C : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  Real.logb 2 (1 + 2 * AlsingBirrittellaSandwichTarget.pureApproxNegativity C)\n\n/-- Equations (17b) and (17c) for the mixed-state density matrix. -/\nnoncomputable def AlsingBirrittellaSandwichTarget.mixedApproxNegativity {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  (1 / 2) * ∑ n, ∑ m, if m = n then 0 else ‖ρ (n, n) (m, m) - ρ (n, m) (m, n)‖\n\nnoncomputable def AlsingBirrittellaSandwichTarget.mixedApproxLogNegativity {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  Real.logb 2 (1 + 2 * AlsingBirrittellaSandwichTarget.mixedApproxNegativity ρ)\n\n/-- Equation (22) and its upper equality for real positive Hermitian amplitudes. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d K : ℕ) (p : Fin K → ℝ) (C : Fin K → Matrix (Fin d) (Fin d) ℂ),\n    (∀ i, 0 ≤ p i) → ∑ i, p i = 1 →\n    (∀ i, (C i).PosSemidef ∧ (C i * (C i)ᴴ).trace = 1) →\n      (∑ i, p i * AlsingBirrittellaSandwichTarget.pureApproxLogNegativity (C i) ≤\n          AlsingBirrittellaSandwichTarget.exactLogNegativity\n            (AlsingBirrittellaSandwichTarget.ensembleState p C) ∧\n        AlsingBirrittellaSandwichTarget.exactLogNegativity\n            (AlsingBirrittellaSandwichTarget.ensembleState p C) ≤\n          AlsingBirrittellaSandwichTarget.mixedApproxLogNegativity\n            (AlsingBirrittellaSandwichTarget.ensembleState p C)) ∧\n      ((∀ i, (C i)ᵀ = C i) →\n        AlsingBirrittellaSandwichTarget.exactLogNegativity\n            (AlsingBirrittellaSandwichTarget.ensembleState p C) =\n          AlsingBirrittellaSandwichTarget.mixedApproxLogNegativity\n            (AlsingBirrittellaSandwichTarget.ensembleState p C))\n",
+    "state": "preparing",
+    "target_digest": "89a35947ebec022d30383fdc361505b563955b7366f0591bf33e291277f41b12"
+  },
+  "target_id": "proposition"
+}
